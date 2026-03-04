@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beer Game Simulation</title>
+    <meta name="description" content="An interactive web-based Beer Game simulation for studying the bullwhip effect in supply chains.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header shadow-sm">
+            <div class="header-content">
+                <div class="header-title">
+                    <h1>Beer Game Simulation</h1>
+                    <p>Supply Chain Bullwhip Effect Demonstration</p>
+                </div>
+                <div class="global-stats">
+                    <div class="stat-box primary">
+                        <span class="stat-label">Week</span>
+                        <span class="stat-value" id="current-week">1</span>
+                    </div>
+                    <div class="stat-box secondary">
+                        <span class="stat-label">Total Chain Cost</span>
+                        <span class="stat-value" id="total-cost">$0</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Dashboard -->
+        <main class="dashboard">
+            <div class="supply-chain-grid">
+                
+                <!-- Retailer Card -->
+                <div class="role-card retailer-theme" id="retailer-node">
+                    <div class="role-header">
+                        <h2>1. Retailer</h2>
+                        <div class="role-cost">Cost: $<span class="node-cost">0</span></div>
+                    </div>
+                    <div class="role-body">
+                        <div class="customer-demand-box alert-box">
+                            <span class="label">Customer Demand:</span>
+                            <span class="value demand-value">--</span>
+                        </div>
+                        
+                        <div class="metrics-grid">
+                            <div class="metric">
+                                <span class="metric-label">Inventory</span>
+                                <span class="metric-value inventory-val">12</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Backorders</span>
+                                <span class="metric-value backorder-val">0</span>
+                            </div>
+                            <div class="metric wide">
+                                <span class="metric-label">Incoming Shipments (1 wk, 2 wks)</span>
+                                <span class="metric-value shipments-val">4, 4</span>
+                            </div>
+                        </div>
+
+                        <div class="action-area">
+                            <label for="order-retailer">Order from Wholesaler</label>
+                            <input type="number" id="order-retailer" min="0" placeholder="0" class="order-input">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wholesaler Card -->
+                <div class="role-card wholesaler-theme" id="wholesaler-node">
+                    <div class="role-header">
+                        <h2>2. Wholesaler</h2>
+                        <div class="role-cost">Cost: $<span class="node-cost">0</span></div>
+                    </div>
+                    <div class="role-body">
+                        <div class="incoming-order-box neutral-box">
+                            <span class="label">Order from Retailer:</span>
+                            <span class="value incoming-order-val">--</span>
+                        </div>
+
+                        <div class="metrics-grid">
+                            <div class="metric">
+                                <span class="metric-label">Inventory</span>
+                                <span class="metric-value inventory-val">12</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Backorders</span>
+                                <span class="metric-value backorder-val">0</span>
+                            </div>
+                            <div class="metric wide">
+                                <span class="metric-label">Incoming Shipments (1 wk, 2 wks)</span>
+                                <span class="metric-value shipments-val">4, 4</span>
+                            </div>
+                        </div>
+
+                        <div class="action-area">
+                            <label for="order-wholesaler">Order from Distributor</label>
+                            <input type="number" id="order-wholesaler" min="0" placeholder="0" class="order-input">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Distributor Card -->
+                <div class="role-card distributor-theme" id="distributor-node">
+                    <div class="role-header">
+                        <h2>3. Distributor</h2>
+                        <div class="role-cost">Cost: $<span class="node-cost">0</span></div>
+                    </div>
+                    <div class="role-body">
+                        <div class="incoming-order-box neutral-box">
+                            <span class="label">Order from Wholesaler:</span>
+                            <span class="value incoming-order-val">--</span>
+                        </div>
+
+                        <div class="metrics-grid">
+                            <div class="metric">
+                                <span class="metric-label">Inventory</span>
+                                <span class="metric-value inventory-val">12</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Backorders</span>
+                                <span class="metric-value backorder-val">0</span>
+                            </div>
+                            <div class="metric wide">
+                                <span class="metric-label">Incoming Shipments (1 wk, 2 wks)</span>
+                                <span class="metric-value shipments-val">4, 4</span>
+                            </div>
+                        </div>
+
+                        <div class="action-area">
+                            <label for="order-distributor">Order from Factory</label>
+                            <input type="number" id="order-distributor" min="0" placeholder="0" class="order-input">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Factory Card -->
+                <div class="role-card factory-theme" id="factory-node">
+                    <div class="role-header">
+                        <h2>4. Factory</h2>
+                        <div class="role-cost">Cost: $<span class="node-cost">0</span></div>
+                    </div>
+                    <div class="role-body">
+                        <div class="incoming-order-box neutral-box">
+                            <span class="label">Order from Distributor:</span>
+                            <span class="value incoming-order-val">--</span>
+                        </div>
+
+                        <div class="metrics-grid">
+                            <div class="metric">
+                                <span class="metric-label">Inventory</span>
+                                <span class="metric-value inventory-val">12</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Backorders</span>
+                                <span class="metric-value backorder-val">0</span>
+                            </div>
+                            <div class="metric wide">
+                                <span class="metric-label">Production (1 wk, 2 wks)</span>
+                                <span class="metric-value shipments-val">4, 4</span>
+                            </div>
+                        </div>
+
+                        <div class="action-area">
+                            <label for="order-factory">Production Order</label>
+                            <input type="number" id="order-factory" min="0" placeholder="0" class="order-input">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- Footer / Controls -->
+        <footer class="app-footer">
+            <div class="controls">
+                <button id="next-week-btn" class="primary-button">
+                    Complete Week <span id="btn-week">1</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+            </div>
+            <div class="error-message" id="error-message"></div>
+        </footer>
+    </div>
+
+    <!-- Modals for Game Over or Info can go here -->
+
+    <script src="app.js"></script>
+</body>
+</html>
